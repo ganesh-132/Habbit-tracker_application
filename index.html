@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HabitFlow - Your Daily Habit Tracker</title>
+    <!-- Updated Google Fonts import for Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="font-sans bg-background text-text-main transition-colors duration-300">
+    <div id="app" class="min-h-screen flex flex-col p-4 md:p-8 max-w-4xl mx-auto">
+      <!-- Header -->
+      <header class="flex justify-between items-center mb-8 animate-fadeInUp">
+        <div class="flex items-center">
+          <!-- New Classy Monogram Logo (Abstract H/Flow) -->
+          <svg class="w-8 h-8 md:w-10 md:h-10 text-logo-gold mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stylized H/Flow symbol - A simple, elegant loop/connection -->
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V3m0 18v-3"></path>
+          </svg>
+          <h1 class="text-4xl md:text-5xl font-serif text-logo-gold drop-shadow-lg">
+            <span class="font-bold">Habit</span><span class="font-normal">Flow</span>
+          </h1>
+        </div>
+        <!-- Dark mode toggle button -->
+        <button id="dark-mode-toggle" class="p-2 rounded-full bg-background hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 shadow-lg focus:outline-none focus:ring-2 focus:ring-primary">
+          <!-- Moon Icon (Light Mode) - Initially visible -->
+          <span id="moon-icon" class="block">
+            <svg class="w-6 h-6 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </span>
+          <!-- Sun Icon (Dark Mode) - Initially hidden -->
+          <span id="sun-icon" class="hidden">
+            <svg class="w-6 h-6 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M3 12H2m15.325-7.757l-.707-.707M6.343 17.657l-.707.707M16.95 7.05l.707-.707M7.05 16.95l-.707.707M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+            </svg>
+          </span>
+        </button>
+      </header>
+
+      <!-- Motivational Quote Banner -->
+      <section id="quote-banner" class="bg-surface p-4 rounded-xl shadow-md mb-8 text-center animate-popIn">
+        <p class="text-sm italic font-light text-text-muted" id="daily-quote">"The journey of a thousand miles begins with a single step."</p>
+      </section>
+
+      <!-- Main Content Grid -->
+      <main class="flex-grow grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <!-- Habit Management Section (Left Column) -->
+        <section class="bg-surface p-6 rounded-xl shadow-lg border border-border animate-fadeInUp">
+          <h2 class="text-3xl font-bold mb-6 text-text-main tracking-wide">Your Habits</h2>
+
+          <!-- Add Habit Form -->
+          <form id="add-habit-form" class="flex flex-col sm:flex-row gap-4 mb-8">
+            <input type="text" id="habit-name-input" placeholder="Add a new habit..." class="flex-grow p-3 rounded-lg bg-background border border-border text-text-main focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200" required>
+            <button type="submit" class="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-hover transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-primary">
+              + Add Habit
+            </button>
+          </form>
+
+          <!-- Habits List -->
+          <div id="habits-list" class="space-y-4">
+            <!-- Habits will be dynamically loaded here -->
+            <p class="text-text-muted text-center py-8" id="no-habits-message">No habits yet. Add your first one!</p>
+          </div>
+        </section>
+
+        <!-- Calendar and Stats Section (Right Column) -->
+        <aside class="bg-surface p-6 rounded-xl shadow-lg border border-border animate-fadeInUp delay-100">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-text-main tracking-wide">Daily Tracker</h2>
+            <!-- Dark mode toggle button was here, now moved to header -->
+          </div>
+
+          <!-- Calendar Navigation -->
+          <div class="flex justify-between items-center mb-4">
+            <button id="prev-month" class="p-2 rounded-full bg-background hover:bg-surface-hover transition-all duration-300 text-text-muted focus:outline-none focus:ring-2 focus:ring-primary">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <h3 id="current-month-year" class="text-xl font-semibold text-text-main"></h3>
+            <button id="next-month" class="p-2 rounded-full bg-background hover:bg-surface-hover transition-all duration-300 text-text-muted focus:outline-none focus:ring-2 focus:ring-primary">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div id="calendar-grid" class="grid grid-cols-7 gap-2 text-center text-text-muted">
+            <div class="font-bold text-primary">Sun</div>
+            <div class="font-bold text-primary">Mon</div>
+            <div class="font-bold text-primary">Tue</div>
+            <div class="font-bold text-primary">Wed</div>
+            <div class="font-bold text-primary">Thu</div>
+            <div class="font-bold text-primary">Fri</div>
+            <div class="font-bold text-primary">Sat</div>
+            <!-- Calendar days will be dynamically loaded here -->
+          </div>
+
+          <!-- Selected Day Habits -->
+          <div id="selected-day-habits" class="mt-6 p-4 bg-background rounded-lg border border-border shadow-md">
+            <h4 class="text-lg font-semibold mb-3 text-text-main">Habits for <span id="selected-date-display">Today</span></h4>
+            <div id="daily-habit-checklist" class="space-y-3">
+              <!-- Daily habit checkboxes will be loaded here -->
+              <p class="text-text-muted text-sm" id="no-daily-habits-message">Select a day to see habits.</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Toast Notifications Container -->
+      <div id="toast-container" class="fixed bottom-4 right-4 space-y-3 z-50"></div>
+
+      <!-- Confetti Container -->
+      <div id="confetti-container" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

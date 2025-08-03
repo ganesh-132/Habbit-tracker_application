@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for a sleek look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: theme('colors.surface');
+  border-radius: theme('borderRadius.xl');
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme('colors.primary');
+  border-radius: theme('borderRadius.xl');
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.accent');
+}
+
+/* Global transitions for smooth theme changes */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Apply font and background from Tailwind config */
+body {
+  @apply font-sans bg-background text-text;
+}
+
+/* Dark mode specific styles */
+.dark {
+  @apply bg-background text-text;
+}
+
+/* Light mode specific styles (default) */
+html:not(.dark) {
+  @apply bg-gray-100 text-gray-900;
+}
+
+html:not(.dark) .bg-surface {
+  @apply bg-white;
+}
+
+html:not(.dark) .text-textSecondary {
+  @apply text-gray-600;
+}
+
+html:not(.dark) .border-border {
+  @apply border-gray-200;
+}
+
+html:not(.dark) .shadow-lg {
+  @apply shadow-md;
+}
+
+html:not(.dark) .hover\:bg-surface-hover:hover {
+  @apply bg-gray-50;
+}
+
+html:not(.dark) .bg-primary {
+  @apply bg-indigo-600;
+}
+
+html:not(.dark) .text-primary {
+  @apply text-indigo-600;
+}
+
+html:not(.dark) .border-primary {
+  @apply border-indigo-600;
+}
+
+html:not(.dark) .focus\:ring-primary:focus {
+  --tw-ring-color: #4f46e5; /* indigo-600 */
+}
+
+/* Confetti styles */
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--confetti-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: confetti 3s ease-out forwards;
+  pointer-events: none;
+}
