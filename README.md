@@ -1,3 +1,4 @@
+<img width="1832" height="932" alt="image" src="https://github.com/user-attachments/assets/04c478f1-cdf4-44b2-a4fc-1f9760989e52" />
 # HabitFlow - Your Daily Habit Tracker
 
 HabitFlow is a modern, responsive web application designed to help you track your daily habits with ease. Built with HTML, Tailwind CSS, and Vanilla JavaScript, it offers a clean interface, persistent data storage, and delightful interactions.
